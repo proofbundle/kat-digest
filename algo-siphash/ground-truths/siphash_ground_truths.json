@@ -1,0 +1,44 @@
+{
+  "algorithm": "SIPHASH",
+  "family": "SipHash",
+  "specification": "SipHash paper",
+  "mathematicalProperties": {
+    "tagLength": 8,
+    "blockSize": 8,
+    "keySpace": "2^64 minimum recommended",
+    "collisionResistance": "2^32 generic, 2^64 for PRF security",
+    "forgeResistance": "2^64 \u2014 optimal for PRF-based MAC",
+    "properties": [
+      "Deterministic: same key+message always produces same tag",
+      "Unforgeable under chosen-message attack (assuming underlying primitive is secure)",
+      "Tag length is fixed at 8 bytes",
+      "Key recovery requires 2^64 operations"
+    ]
+  },
+  "edgeCases": {
+    "emptyKey": "Valid \u2014 produces tag from padded zero key",
+    "emptyMessage": "Valid \u2014 produces tag of empty input",
+    "keyLongerThanBlock": "HMAC: hash the key first; CMAC: use directly",
+    "messageAtBlockBoundary": "Padding behavior differs at exact block boundaries",
+    "relatedKeys": "Tags must differ for any two distinct keys (PRF property)"
+  },
+  "performanceBenchmarks": {
+    "note": "Benchmarks are platform-dependent; these are reference targets",
+    "throughput": {
+      "smallMessage_16bytes": "< 10 microseconds",
+      "mediumMessage_1KB": "< 50 microseconds",
+      "largeMessage_1MB": "< 10 milliseconds"
+    },
+    "memory": {
+      "stateSize": "16 bytes internal state",
+      "keySchedule": "8 bytes for prepared key"
+    }
+  },
+  "securityStatus": "CURRENT",
+  "knownAttacks": {
+    "lengthExtension": "Not applicable to HMAC (double-hashing prevents this)",
+    "timingAttack": "Must use constant-time comparison for tag verification",
+    "keyRecovery": "No known attacks better than brute force for any variant",
+    "collisionAttack": "For HMAC-MD5/HMAC-SHA1: no practical attacks despite underlying hash weaknesses"
+  }
+}

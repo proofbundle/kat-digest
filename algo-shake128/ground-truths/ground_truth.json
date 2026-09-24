@@ -1,0 +1,50 @@
+{
+  "algorithm": "shake128",
+  "family": "DIGEST",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": "feaa436e305395c87336de301ee65a539c2675c9cd7c43ff1f142e5daf29f0cd7861e87c1d0f8d63afe18cfdf336b1ebb7853ed2e2ac7f90ab46f0ed71a35909",
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto createHash('shake128')"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "sha2/sha3/blake2 crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "shake128",
+    "family": "DIGEST",
+    "properties": {
+      "digest_size_bits": 256,
+      "collision_resistance_bound": "2^128",
+      "preimage_resistance_bound": "2^256",
+      "deterministic": true,
+      "fixed_output_size": true,
+      "avalanche_effect": "each input bit change affects ~50% of output bits"
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "block_boundary": "input at exact block size boundary",
+    "padding_boundary": "input requiring padding to next block",
+    "repeated_byte_patterns": "all-zeros, all-ones inputs"
+  },
+  "performance_benchmarks": {
+    "throughput_mbps": "500+ for modern implementations",
+    "latency_per_block_ns": "100-500",
+    "memory_bytes": "128-256 state",
+    "note": "Reference targets; actual performance varies by hardware"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": "feaa436e305395c87336de301ee65a539c2675c9cd7c43ff1f142e5daf29f0cd7861e87c1d0f8d63afe18cfdf336b1ebb7853ed2e2ac7f90ab46f0ed71a35909"
+  }
+}

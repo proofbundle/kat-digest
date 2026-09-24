@@ -1,0 +1,50 @@
+{
+  "algorithm": "streebog-512",
+  "family": "DIGEST",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": "NOT_IMPLEMENTED:streebog-512",
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto createHash('streebog-512')"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "sha2/sha3/blake2 crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "streebog-512",
+    "family": "DIGEST",
+    "properties": {
+      "digest_size_bits": 512,
+      "collision_resistance_bound": "2^256",
+      "preimage_resistance_bound": "2^512",
+      "deterministic": true,
+      "fixed_output_size": true,
+      "avalanche_effect": "each input bit change affects ~50% of output bits"
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "block_boundary": "input at exact block size boundary",
+    "padding_boundary": "input requiring padding to next block",
+    "repeated_byte_patterns": "all-zeros, all-ones inputs"
+  },
+  "performance_benchmarks": {
+    "throughput_mbps": "500+ for modern implementations",
+    "latency_per_block_ns": "100-500",
+    "memory_bytes": "128-256 state",
+    "note": "Reference targets; actual performance varies by hardware"
+  },
+  "ground_truth_verified": false,
+  "verified_outputs": {
+    "python": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "algorithm": "SIPHASH",
+  "family": "SipHash",
+  "specification": "SipHash paper",
+  "digestLength": 8,
+  "blockSize": 8,
+  "testVectors": [
+    {
+      "id": "EMPTY",
+      "key": "00000000000000000000000000000000",
+      "message": "",
+      "description": "Empty message"
+    },
+    {
+      "id": "ONE_BYTE",
+      "key": "00000000000000000000000000000000",
+      "message": "00",
+      "description": "Single byte"
+    },
+    {
+      "id": "RFC_APPENDIX",
+      "key": "000102030405060708090a0b0c0d0e0f",
+      "message": "000102030405060708090a0b0c0d0e",
+      "description": "Reference test vector"
+    },
+    {
+      "id": "EIGHT_BYTES",
+      "key": "00000000000000000000000000000000",
+      "message": "0000000000000000",
+      "description": "Exactly 8 bytes (one word)"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "folder": "algo-cshake128",
+ "family": "DIGEST",
+ "python_ground_truth": "not_implemented",
+ "standard_vector_count": 0,
+ "repeated_byte_filler_count": 0,
+ "hostile_file_count": 0,
+ "hostile_files": [],
+ "verifiable_in_folder": false
+}

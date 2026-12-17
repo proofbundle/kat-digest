@@ -1,7 +1,0 @@
-{
- "scheme": "rfc6962-sha256, salted leaves: 0x00||salt||sha256||sha3-384||blake3||path; rows in manifest order",
- "label": "pb-hybrid-sig-1|ed25519+ml-dsa-65+slh-dsa-sha2-128f|merkle-root|",
- "tree_size": 373,
- "root": "6d45851060b03cfa8838cd435c0c005ef16ad11b5aaadb7511eb853e211593c2",
- "signature": "merkle-root.hybrid.sig"
-}

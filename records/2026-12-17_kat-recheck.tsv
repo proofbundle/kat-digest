@@ -1,0 +1,24 @@
+folder	family	result	stored_first_8_bytes	recomputed_first_8_bytes	openssl_command
+algo-blake2b-256	DIGEST	not_rechecked			
+algo-blake2b-384	DIGEST	not_rechecked			
+algo-blake2b-512	DIGEST	match	36a78b49bff0eddc	36a78b49bff0eddc	openssl dgst -blake2b-512 -r
+algo-blake2s-128	DIGEST	not_rechecked			
+algo-blake2s-160	DIGEST	not_rechecked			
+algo-blake2s-224	DIGEST	not_rechecked			
+algo-blake2s-256	DIGEST	match	97db3affb76e4adc	97db3affb76e4adc	openssl dgst -blake2s-256 -r
+algo-md5	DIGEST	match	994ca5c8b8bfe3b0	994ca5c8b8bfe3b0	openssl dgst -md5 -r
+algo-ripemd-160	DIGEST	match	3c29b8e426497759	3c29b8e426497759	openssl dgst -ripemd-160 -r
+algo-sha1	DIGEST	match	2e675643b8c6103d	2e675643b8c6103d	openssl dgst -sha1 -r
+algo-sha224	DIGEST	match	5669ecdacd5d0cc4	5669ecdacd5d0cc4	openssl dgst -sha224 -r
+algo-sha256	DIGEST	match	225b520ae4bcba2c	225b520ae4bcba2c	openssl dgst -sha256 -r
+algo-sha3-224	DIGEST	match	84c5156f729a9ff6	84c5156f729a9ff6	openssl dgst -sha3-224 -r
+algo-sha3-256	DIGEST	match	68906a1b6ee40862	68906a1b6ee40862	openssl dgst -sha3-256 -r
+algo-sha3-384	DIGEST	match	9d68177013768e24	9d68177013768e24	openssl dgst -sha3-384 -r
+algo-sha3-512	DIGEST	match	f37b3e730e1a6ce0	f37b3e730e1a6ce0	openssl dgst -sha3-512 -r
+algo-sha384	DIGEST	match	fab07f7c259ce968	fab07f7c259ce968	openssl dgst -sha384 -r
+algo-sha512	DIGEST	match	f5d172674d053fb4	f5d172674d053fb4	openssl dgst -sha512 -r
+algo-sha512-224	DIGEST	match	460875df16786520	460875df16786520	openssl dgst -sha512-224 -r
+algo-sha512-256	DIGEST	match	80cbb8c1b1b14903	80cbb8c1b1b14903	openssl dgst -sha512-256 -r
+algo-shake128	DIGEST	match	feaa436e305395c8	feaa436e305395c8	openssl dgst -shake128 -r -xoflen 64
+algo-shake256	DIGEST	match	e906db6466bf7a18	e906db6466bf7a18	openssl dgst -shake256 -r -xoflen 64
+algo-sm3	DIGEST	match	5db50bf92fc06400	5db50bf92fc06400	openssl dgst -sm3 -r
